@@ -12,15 +12,10 @@ const data = require('../data/zoo_data');
 //      A função, ao receber uma espécie e uma idade como parâmetros, deve testar se todos os animais desta espécie possuem a idade mínima especificada.
 
 const getAnimalsOlderThan = (animal, age) => {
-  const verifyngName = data.species.filter((specie) => specie.animal === animal);
-  const verifyAge = verifyngName.forEach((specie) => {
-    if (specie.residents[age] >= age) {
-      return true;
-    }
-    return false;
-  });
+  const specieToCheck = data.species.find((specie) => specie.name === animal); // Retorna um objeto
+  const verifyAge = specieToCheck.residents.every((resident) => resident.age >= age); // O every vai ler o array residents e retonar se todos os 'age' dessa array é maior do que o parametro passado
   return verifyAge;
 };
 
-console.log(getAnimalsOlderThan('lions', 12));
+console.log(getAnimalsOlderThan('penguins', 10));
 module.exports = getAnimalsOlderThan;
