@@ -26,9 +26,9 @@ const data = require('../data/zoo_data');
 // const arrayOFManagers = data.employees.map((employee) => employee.managers);
 // console.log(arrayOFManagers);
 const isManager = (id) => {
-  const arrayOFManagers = data.employees.map((employee) => employee.managers);
+  const arrayOfManagers = data.employees.map((employee) => employee.managers);
   const managersIds = [];
-  arrayOFManagers.forEach((subArray) => {
+  arrayOfManagers.forEach((subArray) => {
     managersIds.push(...subArray);
   });
   const verifyIds = managersIds.includes(id);
@@ -37,7 +37,13 @@ const isManager = (id) => {
 console.log(isManager('0e7b460e-acf4-4e17-bcb3-ee472265db83'));
 
 const getRelatedEmployees = (managerId) => {
-  // seu código aqui
+  try {
+    isManager(managerId);
+    const relatedEmployees = data.employees.filter((employee) => employee.managers[0] === managerId);
+    return relatedEmployees;
+  } catch (error) {
+    
+  }
 };
-
+console.log(getRelatedEmployees('0e7b460e-acf4-4e17-bcb3-ee472265db83'));
 module.exports = { isManager, getRelatedEmployees };
