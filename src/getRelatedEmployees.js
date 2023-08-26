@@ -31,7 +31,7 @@ const isManager = (id) => {
   arrayOFManagers.forEach((subArray) => {
     managersIds.push(...subArray);
   });
-  const verifyIds = managersIds.every((manager) => manager === id);
+  const verifyIds = managersIds.includes(id);
   return verifyIds;
 };
 console.log(isManager('0e7b460e-acf4-4e17-bcb3-ee472265db83'));
