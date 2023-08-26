@@ -23,9 +23,14 @@ const data = require('../data/zoo_data');
 // A função deve retornar o objeto da pessoa colaboradora caso receba o seu último nome como parâmetro.
 
 const getEmployeeByName = (employeeName) => {
-const verifyNames = data.employees.find((employee) => employee.firstName === employeeName || employee.lastName === employeeName);
-  if (!employeeName) return {};
-  return verifyNames;
+  if (!employeeName) {
+    return {};
+  }
+  const findNames = data.employees.find((employee) => {
+    const iguality = employee.firstName === employeeName || employee.lastName === employeeName;
+    return iguality;
+  });
+  return findNames;
 };
 console.log(getEmployeeByName());
 module.exports = getEmployeeByName;
