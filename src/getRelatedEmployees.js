@@ -39,10 +39,14 @@ console.log(isManager('0e7b460e-acf4-4e17-bcb3-ee472265db83'));
 const getRelatedEmployees = (managerId) => {
   try {
     isManager(managerId);
-    const relatedEmployees = data.employees.filter((employee) => employee.managers[0] === managerId);
+    const filtering = data.employees.filter((employee) => employee.managers[0] === managerId);
+    const relatedEmployees = filtering.map((employee) => {
+      const firstAndSondName = `${employee.firstName} ${employee.lastName}`;
+      return firstAndSondName;
+    });
     return relatedEmployees;
   } catch (error) {
-    
+    return error.message;
   }
 };
 console.log(getRelatedEmployees('0e7b460e-acf4-4e17-bcb3-ee472265db83'));
