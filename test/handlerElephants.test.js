@@ -16,4 +16,10 @@ describe('Testes da função HandlerElephants', () => {
   it('Verifica se o argumento averageAge deve retornar um número próximo a 10.5', () => {
     expect(handlerElephants('averageAge')).toBeCloseTo(10.5, 2);
   });
+  it('Verifica se o argumento popularity retorna a sua população informada no data', () => {
+    expect(handlerElephants('popularity')).toEqual(5);
+  });
+  it('Verifica se o argumento location retorna a sua localidade informada no data', () => {
+    expect(handlerElephants('location')).toEqual('NW');
+  });
 });
