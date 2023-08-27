@@ -23,33 +23,34 @@ const data = require('../data/zoo_data');
 
 // A função countAnimals, caso receba como parâmetro um objeto com as chaves species e sex, deve retornar a quantidade de animais daquela espécie, no sexo selecionado.
 
-const countAnimals = (...animal) => {
-  const getAnimalsByName = data.species
-    .filter(({ name, sex }) => name === animal && sex === animal);
-  return data.species.reduce((acc, specie) => {
-    if (specie.name === animal) {
-      return acc + specie.popularity;
+const countAnimals = (animal) => {
+  if (!animal || Object.keys(animal).length === 0) {
+    const residentsCount = {};
+    data.species.forEach((specie) => {
+      residentsCount[specie.name] = specie.residents.length; // Adicionando o número dos animais por espécie quando o parametro animal não é aplicado
+    });
+    return residentsCount;
+  }
+  const { species, sex } = animal; // desustruturação de objeto, declarando os dois parametros (objeto) que serão passados na função e verificados. (species = nome das especies)
+  const filteredSpecies = data.species.filter((specie) => {
+    if (species && species !== specie.name) {
+      return false; // Se species é declarado, porém a mesma não se encontra em species.names retorna false;
     }
-    return acc;
-  }, 0);
+    if (sex && !specie.residents.some((resident) => resident.sex === sex)) {
+      return false; // Se sex foi declado porém a mesma não se encontra no array residentes, retorna false;
+    }
+    return true;
+  });
+  if (species && !sex) {
+    return filteredSpecies[0].residents.length; // Se a variavel nome da especie for declada e o sex não o retorno será o tamanho do residentes, que é o tamanho da população de animais por espécie
+  }
+  return filteredSpecies.reduce((acc, specie) => {
+    const sexOfResidents = filteredSpecies.filter((resident) => resident.sex === sex);
+    return acc + sexOfResidents.length;
+  }, 0)
 };
 
-console.log((countAnimals('lions')));
+console.log((countAnimals({ species: 'penguins' })));
 
 module.exports = countAnimals;
 
-// // PEGA TODAS AS CARTAS DE UM DETERMINADO TIPO
-// const getCardsByType = (...cardType) =>  {
-//   // FORMA 1
-//   // const filterCards = data.cards.filter(({ typeId }) => typeId === cardType);
-//   // const mapCards = filterCards.map(({ typeId, name }) => ({typeId, name}));
-
-//   // return mapCards;
-
-//   // FORMA 2
-//   return data.cards
-//     // .filter(({ typeId }) => cardType.find((type) => type === typeId))
-//     .filter(({ typeId }) => cardType.includes(typeId))
-//     .map(({ typeId, name }) => ({typeId, name}))
-//     .sort((a, b) => a.name.localeCompare(b.name, "en-US", { ignorePunctuation: true }));
-}
