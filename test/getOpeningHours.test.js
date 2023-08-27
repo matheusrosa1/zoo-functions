@@ -27,4 +27,10 @@ describe('Testes da função getOpeningHours', () => {
   it('Verifica se ao passar uma hora com letras retorna o throw new Error', () => {
     expect(() => getOpeningHours('Monday', '0B:00-AM')).toThrowError('The hour should represent a number');
   });
+  it('Verifica se ao passar uma hora maior que 12 retorna error', () => {
+    expect(() => getOpeningHours('Monday', '25:00-AM')).toThrowError('The hour must be between 0 and 12');
+  });
+  it('Verifica se ao passar uma hora maior que 12 retorna error', () => {
+    expect(() => getOpeningHours('Monday', '11:103-AM')).toThrowError('The minutes must be between 0 and 59');
+  });
 });
