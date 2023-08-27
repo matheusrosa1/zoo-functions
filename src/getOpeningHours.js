@@ -63,5 +63,5 @@ const getOpeningHours = (day, dataHour) => {
   message += openOrClosed(period, hour, open, close) ? 'open' : 'closed';
   return message;
 };
-
+//console.log(getOpeningHours('Monday', '0B:00-AM'));
 module.exports = getOpeningHours;
