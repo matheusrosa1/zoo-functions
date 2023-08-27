@@ -38,27 +38,26 @@ const filterSpeciesByCriteria = (species, sex) => data.species.filter((specie) =
   return true;
 });
 // Filtra os animais residentes por sexo, caso seja ou não passado esse parâmetros
-const countResidentsForSingleSpecies = (filteredSpecies) => filteredSpecies[0].residents.length;
+
+const countResidentsForSingleSpecies = (filteredSpecies) => filteredSpecies[0].residents.length; // Se a variavel nome da especie for declada e o sex não o retorno será o tamanho do residentes, que é o tamanho da população de animais por espécie
 
 const countResidentsBySpeciesAndSex = (filteredSpecies, sex) => filteredSpecies
   .reduce((acc, specie) => {
-    const sexOfResidents = specie.residents.filter((resident) => resident.sex === sex);
-    return acc + sexOfResidents.length;
+    const filterResidentsBySex = specie.residents.filter((resident) => resident.sex === sex);
+    return acc + filterResidentsBySex.length;
   }, 0);
+// Aplicando o reduce na constante filteredSpecies e aplicando mais um filtro por sexo para quando declarado o sexo calcular somente os animais residentes daquele sexo
 
 const countAnimals = (animal) => {
   if (!animal || Object.keys(animal).length === 0) {
     return getResidentsCountBySpecies();
-  }
-
-  const { species, sex } = animal;
-  const filteredSpecies = filterSpeciesByCriteria(species, sex);
-
+  } // Se o objeto "animal" (nome da especie e/ou sexo) ele retorará a função que calcula os residentes por nome das espécies
+  const { species, sex } = animal; // desustruturação de objeto, declarando os dois parametros (objeto) que serão passados na função e verificados. (species = nome das especies)
+  const filteredSpecies = filterSpeciesByCriteria(species, sex); // Definindo a constante que filtra as especies por critérios species e sexo
   if (species && !sex) {
     return countResidentsForSingleSpecies(filteredSpecies);
-  }
-
-  return countResidentsBySpeciesAndSex(filteredSpecies, sex);
+  } // Se a variavel nome da especie for declada e o sex não o retorno será o tamanho do residentes, que é o tamanho da população de animais por espécie
+  return countResidentsBySpeciesAndSex(filteredSpecies, sex); // Retornando a contagem caso seja declarada a variavel sex
 };
 
 console.log((countAnimals({ species: 'penguins' })));
