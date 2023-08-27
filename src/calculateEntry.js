@@ -59,12 +59,20 @@ const data = require('../data/zoo_data');
 
 // Ao receber um array com 1 criança e 1 pessoa mais velha retorna o valor correto.
 
-const countEntrants = (entrants) => { // RECEBE OBJETO RETORNA OBJETO
-  // seu código aqui .
+const countEntrants = (entrants) => { // RECEBE ARRAY RETORNA OBJETO
+  const arrayOfAges = entrants.map((entrant) => entrant.age);
+  return arrayOfAges;
 };
 
-const calculateEntry = (entrants) => { // RETORNA VALOR
+const calculateEntry = (entrants) => { // RECEBE ARRAY RETORNA VALOR
   // seu código aqui
 };
-
+console.log(countEntrants([
+  { name: 'Lara Carvalho', age: 5 },
+  { name: 'Frederico Moreira', age: 5 },
+  { name: 'Pedro Henrique Carvalho', age: 5 },
+  { name: 'Maria Costa', age: 18 },
+  { name: 'Núbia Souza', age: 18 },
+  { name: 'Carlos Nogueira', age: 50 },
+]));
 module.exports = { calculateEntry, countEntrants };
