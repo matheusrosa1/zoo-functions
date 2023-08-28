@@ -89,16 +89,27 @@ const countEntrants = (entrants) => {
   return objectOfGroups;
 };
 
-const calculateEntry = (entrants) => { // RECEBE ARRAY RETORNA VALOR
-  // seu código aqui
+const calculateEntry = (entrants) => {
+  if (!entrants || entrants.length === 0) return 0;
+  const objectOfGroups = countEntrants(entrants);
+  const valuesByGroups = [];
+  Object.keys(objectOfGroups).forEach((group) => {
+    const value1 = objectOfGroups[group];
+    const value2 = data.prices[group];
+    if (value2 !== undefined) {
+      const result = value1 * value2;
+      valuesByGroups.push(result);
+    }
+  });
+  return valuesByGroups.reduce((acc, value) => acc + value, 0);
 };
 
-// console.log(countEntrants([
-//   { name: 'Lara Carvalho', age: 5 },
-//   { name: 'Frederico Moreira', age: 5 },
-//   { name: 'Pedro Henrique Carvalho', age: 5 },
-//   { name: 'Maria Costa', age: 18 },
-//   { name: 'Núbia Souza', age: 18 },
-//   { name: 'Carlos Nogueira', age: 50 },
-// ]));
+console.log(calculateEntry([
+  { name: 'Lara Carvalho', age: 5 },
+  { name: 'Frederico Moreira', age: 5 },
+  { name: 'Pedro Henrique Carvalho', age: 5 },
+  { name: 'Maria Costa', age: 18 },
+  { name: 'Núbia Souza', age: 18 },
+  { name: 'Carlos Nogueira', age: 50 },
+]));
 module.exports = { calculateEntry, countEntrants };
