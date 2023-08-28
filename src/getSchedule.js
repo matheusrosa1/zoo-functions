@@ -1,6 +1,6 @@
 const data = require('../data/zoo_data');
 
-const getSchedule = (scheduleTarget) => {
+const availabilityByName = (scheduleTarget) => {
   const filteringBySpecie = data.species.filter((specie) => specie.name === scheduleTarget);
   const daysOfWeek = [];
   filteringBySpecie.forEach((specie) => {
@@ -8,5 +8,11 @@ const getSchedule = (scheduleTarget) => {
   });
   return daysOfWeek;
 };
+
+const getSchedule = (scheduleTarget) => {
+  const matchingSpecies = data.species.find((specie) => specie.name === scheduleTarget);
+  if (matchingSpecies) return availabilityByName(scheduleTarget);
+};
+
 console.log(getSchedule('lions'));
 module.exports = getSchedule;
