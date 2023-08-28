@@ -59,15 +59,27 @@ const data = require('../data/zoo_data');
 
 // Ao receber um array com 1 criança e 1 pessoa mais velha retorna o valor correto.
 
+const definingByAgeGroup = (entrants) => {
+  const childs = entrants.filter((entrant) => entrant.age < 18);
+  const adults = entrants.filter((entrant) => entrant.age >= 18 && entrant.age < 50);
+  const seniors = entrants.filter((entrant) => entrant.age >= 50);
+  const avarageChilds = childs.reduce((acc, child) => acc + child.age, 0);
+  const avarageAdults = childs.reduce((acc, adult) => acc + adult.age, 0);
+  const avarageSeniors = childs.reduce((acc, senior) => acc + senior.age, 0);
+};
+
 const countEntrants = (entrants) => { // RECEBE ARRAY RETORNA OBJETO
-  const arrayOfAges = entrants.map((entrant) => entrant.age);
-  return arrayOfAges;
+  const arrayOfAges = entrants.map((entrant) => entrant.age)
+    .reduce((acc, age) => {
+
+    }, {});
 };
 
 const calculateEntry = (entrants) => { // RECEBE ARRAY RETORNA VALOR
   // seu código aqui
 };
-console.log(countEntrants([
+
+console.log(definingByAgeGroup([
   { name: 'Lara Carvalho', age: 5 },
   { name: 'Frederico Moreira', age: 5 },
   { name: 'Pedro Henrique Carvalho', age: 5 },
