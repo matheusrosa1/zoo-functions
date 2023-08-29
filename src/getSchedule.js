@@ -34,7 +34,16 @@ const getObjectByDay = (day) => {
 };
 //console.log(getObjectByDay('Sunday'));
 
-const getObjetcOfAllDays = () => {}
+const getObjetcForAllDays = () => {
+  const daysOfWeek = Object.keys(data.hours);
+  const objectForAllDays = {};
+  daysOfWeek.forEach((day) => {
+    objectForAllDays[day] = getObjectByDay(day);
+  });
+  return objectForAllDays;
+};
+
+console.log(getObjetcForAllDays());
 
 const getSchedule = (scheduleTarget) => {
   const matchingSpecies = data.species.find((specie) => specie.name === scheduleTarget);
