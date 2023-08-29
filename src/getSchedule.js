@@ -32,11 +32,14 @@ const getObjectByDay = (day) => {
   };
   return objectPerDay;
 };
-console.log(getObjectByDay('Sunday'));
+//console.log(getObjectByDay('Sunday'));
+
+const getObjetcOfAllDays = () => {}
 
 const getSchedule = (scheduleTarget) => {
   const matchingSpecies = data.species.find((specie) => specie.name === scheduleTarget);
   if (matchingSpecies) return availabilityByName(scheduleTarget);
+  if (scheduleTarget === data.hours[scheduleTarget]) return getObjectByDay();
 };
 
 // console.log(getSchedule('lions'));
