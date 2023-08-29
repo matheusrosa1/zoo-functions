@@ -24,11 +24,15 @@ const getNameOfAnimalsByDay = (day) => {
 
 const getObjectByDay = (day) => {
   const arrayWithNames = getNameOfAnimalsByDay(day);
-  const arrayWithObjectOfHours = [];
-  arrayWithObjectOfHours.push(data.hours);
-  return arrayWithObjectOfHours;
+  const objectPerDay = {
+    [day]: {
+      officeHour: `Open from ${data.hours[day].open}am until ${data.hours[day].close}`,
+      exhibition: arrayWithNames,
+    },
+  };
+  return objectPerDay;
 };
-console.log(getObjectByDay('Friday'));
+console.log(getObjectByDay('Sunday'));
 
 const getSchedule = (scheduleTarget) => {
   const matchingSpecies = data.species.find((specie) => specie.name === scheduleTarget);
