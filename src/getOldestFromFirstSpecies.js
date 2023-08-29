@@ -22,14 +22,23 @@ const getFirstSpecie = (id) => {
 
 const getSPecieById = (id) => {
   const specieOfIdParameter = getFirstSpecie(id);
-  const searchTheSPecieById = data.species.filter((specie) => specie.id === specieOfIdParameter)
-    .map((specie) => specie.residents);
-  return searchTheSPecieById;
+  const searchTheSPecieById = data.species.filter((specie) => specie.id === specieOfIdParameter);
+  const arrayWithResidents = [];
+  searchTheSPecieById.forEach((specie) => {
+    arrayWithResidents.push(...specie.residents);
+  });
+  /* .map((specie) => specie.residents); */
+  return arrayWithResidents;
 };
 
 const getOldestFromFirstSpecies = (id) => { // RETORNAR UM ARRAY COM AS INFORMAÇÕES DO ANIMAL MAIS VELHO DA ESPÉCIE
-  const infosSpecie = getSPecieById(id);
-
+  const arrayWithResidents = getSPecieById(id);
+  return arrayWithResidents.reduce((acc, resident) => {
+    if (acc.age > resident.age) {
+      return acc;
+    }
+    return resident;
+  }, []);
 };
-console.log(getSPecieById('c1f50212-35a6-4ecd-8223-f835538526c2'));
+console.log(getOldestFromFirstSpecies('c1f50212-35a6-4ecd-8223-f835538526c2'));
 module.exports = getOldestFromFirstSpecies;
