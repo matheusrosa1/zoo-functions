@@ -9,10 +9,10 @@ const availabilityByName = (scheduleTarget) => {
   return daysOfWeek;
 };
 
-const getNameOfAnimalsByDay = (day) => {
+const getNameOfAnimalsByDay = (scheduleTarget) => {
   const arrayOfSpecies = [];
   data.species.forEach((specie) => {
-    if (specie.availability.includes(day)) {
+    if (specie.availability.includes(scheduleTarget)) {
       arrayOfSpecies.push(specie);
     }
   });
@@ -22,19 +22,20 @@ const getNameOfAnimalsByDay = (day) => {
 
 // console.log(getNameOfAnimalsByDay('Friday'));
 
-const getObjectByDay = (day) => {
-  const arrayWithNames = getNameOfAnimalsByDay(day);
+const getObjectByDay = (scheduleTarget) => {
+  const hoursOfDays = data.hours[scheduleTarget];
+  const arrayWithNames = getNameOfAnimalsByDay(scheduleTarget);
   const objectPerDay = {
-    [day]: {
-      officeHour: `Open from ${data.hours[day].open}am until ${data.hours[day].close}`,
+    [scheduleTarget]: {
+      officeHour: `Open from ${hoursOfDays.open}am until ${hoursOfDays.close}pm`,
       exhibition: arrayWithNames,
     },
   };
   return objectPerDay;
 };
-//console.log(getObjectByDay('Sunday'));
+// console.log(getObjectByDay('Sunday'));
 
-const getObjetcForAllDays = () => {
+const getObjetcsForAllDays = () => {
   const daysOfWeek = Object.keys(data.hours);
   const objectForAllDays = {};
   daysOfWeek.forEach((day) => {
@@ -43,13 +44,15 @@ const getObjetcForAllDays = () => {
   return objectForAllDays;
 };
 
-console.log(getObjetcForAllDays());
+// console.log(getObjetcsForAllDays());
 
 const getSchedule = (scheduleTarget) => {
   const matchingSpecies = data.species.find((specie) => specie.name === scheduleTarget);
   if (matchingSpecies) return availabilityByName(scheduleTarget);
-  if (scheduleTarget === data.hours[scheduleTarget]) return getObjectByDay();
+  const matchingDays = Object.keys(data.hours).includes(scheduleTarget);
+  if (matchingDays) return getObjectByDay(scheduleTarget);
+  if (!scheduleTarget) return getObjetcsForAllDays();
 };
 
-// console.log(getSchedule('lions'));
+console.log(getSchedule('Friday'));
 module.exports = getSchedule;
