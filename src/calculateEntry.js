@@ -22,12 +22,12 @@ const calculateEntry = (entrants) => {
   Object.keys(objectOfGroups).forEach((group) => {
     const value1 = objectOfGroups[group];
     const value2 = data.prices[group];
-    if (value2 !== undefined) {
+    if (value2 !== undefined) { // COmparando as chaves dos objetos, se adult === adult então multiplica o tanto de adulto que irá entrar pelo valor do ingresso do adulto
       const result = value1 * value2;
       valuesByGroups.push(result);
     }
   });
-  return valuesByGroups.reduce((acc, value) => acc + value, 0);
+  return valuesByGroups.reduce((acc, value) => acc + value, 0); // Retornando o preço total dos ingressos (somando os mesmos)
 };
 
 console.log(calculateEntry([

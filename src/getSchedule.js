@@ -10,17 +10,25 @@ const availabilityByName = (scheduleTarget) => {
 };
 
 const getNameOfAnimalsByDay = (day) => {
-  const array = [];
+  const arrayOfSpecies = [];
   data.species.forEach((specie) => {
     if (specie.availability.includes(day)) {
-      array.push(specie);
+      arrayOfSpecies.push(specie);
     }
   });
-  const namesOfSpecies = array.map((specie) => specie.name);
-  return namesOfSpecies;
+  const arrayWithNames = arrayOfSpecies.map((specie) => specie.name);
+  return arrayWithNames;
 };
 
-console.log(getNameOfAnimalsByDay('Friday'));
+// console.log(getNameOfAnimalsByDay('Friday'));
+
+const getObjectByDay = (day) => {
+  const arrayWithNames = getNameOfAnimalsByDay(day);
+  const arrayWithObjectOfHours = [];
+  arrayWithObjectOfHours.push(data.hours);
+  return arrayWithObjectOfHours;
+};
+console.log(getObjectByDay('Friday'));
 
 const getSchedule = (scheduleTarget) => {
   const matchingSpecies = data.species.find((specie) => specie.name === scheduleTarget);
