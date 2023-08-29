@@ -70,9 +70,10 @@ const getSchedule = (scheduleTarget) => {
   if (matchingSpecies) return availabilityByName(scheduleTarget);
   const matchingDays = Object.keys(data.hours).includes(scheduleTarget);
   if (matchingDays) return getObjectByDay(scheduleTarget);
-  if (scheduleTarget === undefined || scheduleTarget === null) {
+  if (!scheduleTarget) {
     return getObjetcsForAllDays();
   }
+  return getObjetcsForAllDays();
 };
 
 console.log(getSchedule());
