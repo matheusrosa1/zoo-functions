@@ -48,10 +48,17 @@ const getObjetcsForAllDays = () => {
   const daysOfWeek = Object.keys(data.hours);
   const objectForAllDays = {};
   daysOfWeek.forEach((day) => {
-    objectForAllDays[day] = {
-      officeHour: `Open from ${data.hours[day].open}am until ${data.hours[day].close}pm`,
-      exhibition: getNameOfAnimalsByDay(day),
-    };
+    if (day === 'Monday') {
+      objectForAllDays[day] = {
+        officeHour: 'CLOSED',
+        exhibition: 'The zoo will be closed!',
+      };
+    } else {
+      objectForAllDays[day] = {
+        officeHour: `Open from ${data.hours[day].open}am until ${data.hours[day].close}pm`,
+        exhibition: getNameOfAnimalsByDay(day),
+      };
+    }
   });
   return objectForAllDays;
 };
@@ -63,8 +70,9 @@ const getSchedule = (scheduleTarget) => {
   if (matchingSpecies) return availabilityByName(scheduleTarget);
   const matchingDays = Object.keys(data.hours).includes(scheduleTarget);
   if (matchingDays) return getObjectByDay(scheduleTarget);
-  if (!scheduleTarget) return getObjetcsForAllDays();
-  return getObjetcsForAllDays();
+  if (scheduleTarget === undefined || scheduleTarget === null) {
+    return getObjetcsForAllDays();
+  }
 };
 
 console.log(getSchedule());
