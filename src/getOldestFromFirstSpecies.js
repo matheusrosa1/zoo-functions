@@ -13,16 +13,23 @@ A função deverá encontrar o animal mais velho daquela espécie;
 A função deverá retornar um array com as informações do animal mais velho daquela espécie. */
 
 /* retornar um array com nome, sexo e idade do animal mais velho dessa espécie. */
-const getFirstSpecieOfId = (id) => {
+const getFirstSpecie = (id) => {
   const specieOfIdParameter = data.employees.filter((employee) => employee.id === id)
     .map((employee) => employee.responsibleFor[0])
     .reduce((acc, employeeId) => acc + employeeId, '');
   return specieOfIdParameter;
 };
 
-const getOldestFromFirstSpecies = (id) => { // RETORNAR UM ARRAY COM AS INFORMAÇÕES DO ANIMAL MAIS VELHO DA ESPÉCIE
-  /* const specieOfIdParameter = getFirstSpecieOfId(id);
-  const searchTheSPecieById = specieOfIdParameter.filter((specie) => specie.id === ) */
+const getSPecieById = (id) => {
+  const specieOfIdParameter = getFirstSpecie(id);
+  const searchTheSPecieById = data.species.filter((specie) => specie.id === specieOfIdParameter)
+    .map((specie) => specie.residents);
+  return searchTheSPecieById;
 };
-console.log(getFirstSpecieOfId('c1f50212-35a6-4ecd-8223-f835538526c2'));
+
+const getOldestFromFirstSpecies = (id) => { // RETORNAR UM ARRAY COM AS INFORMAÇÕES DO ANIMAL MAIS VELHO DA ESPÉCIE
+  const infosSpecie = getSPecieById(id);
+
+};
+console.log(getSPecieById('c1f50212-35a6-4ecd-8223-f835538526c2'));
 module.exports = getOldestFromFirstSpecies;
