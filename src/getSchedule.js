@@ -3,8 +3,8 @@ const data = require('../data/zoo_data');
 const availabilityByName = (scheduleTarget) => {
   const filteringBySpecie = data.species.filter((specie) => specie.name === scheduleTarget);
   const daysOfWeek = [];
-  filteringBySpecie.forEach((specie) => {
-    daysOfWeek.push(...specie.availability);
+  filteringBySpecie.forEach((species) => {
+    daysOfWeek.push(...species.availability);
   });
   return daysOfWeek;
 };
@@ -31,6 +31,15 @@ const getObjectByDay = (scheduleTarget) => {
       exhibition: arrayWithNames,
     },
   };
+  if (scheduleTarget === 'Monday') {
+    const objectOfMonday = {
+      [scheduleTarget]: {
+        officeHour: 'CLOSED',
+        exhibition: 'The zoo will be closed!',
+      },
+    };
+    return objectOfMonday;
+  }
   return objectPerDay;
 };
 // console.log(getObjectByDay('Sunday'));
@@ -39,7 +48,10 @@ const getObjetcsForAllDays = () => {
   const daysOfWeek = Object.keys(data.hours);
   const objectForAllDays = {};
   daysOfWeek.forEach((day) => {
-    objectForAllDays[day] = getObjectByDay(day);
+    objectForAllDays[day] = {
+      officeHour: `Open from ${data.hours[day].open}am until ${data.hours[day].close}pm`,
+      exhibition: getNameOfAnimalsByDay(day),
+    };
   });
   return objectForAllDays;
 };
@@ -52,7 +64,8 @@ const getSchedule = (scheduleTarget) => {
   const matchingDays = Object.keys(data.hours).includes(scheduleTarget);
   if (matchingDays) return getObjectByDay(scheduleTarget);
   if (!scheduleTarget) return getObjetcsForAllDays();
+  return getObjetcsForAllDays();
 };
 
-console.log(getSchedule('Friday'));
+console.log(getSchedule());
 module.exports = getSchedule;
