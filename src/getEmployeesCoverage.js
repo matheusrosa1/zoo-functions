@@ -28,8 +28,16 @@ const getSpecie = (id) => {
   const filteringEmployeesByID = getEmployeeById(id);
   const responsibles = filteringEmployeesByID.map((employee) => employee.responsibleFor);
   const arrayOfIdsResponsibles = responsibles[0];
-  return arrayOfIdsResponsibles;
+  const arrayWithNames = [];
+  arrayOfIdsResponsibles.forEach((ids) => {
+    const findSpecie = data.species.find((specie) => specie.id === ids);
+    if (findSpecie) {
+      arrayWithNames.push(findSpecie.name);
+    }
+  });
+  return arrayWithNames;
 };
+
 console.log(getSpecie('c5b83cb3-a451-49e2-ac45-ff3f54fbe7e1'));
 
 const getEmployeesCoverage = (name, id) => { // DEVE RETORNAR UM OBJETO
