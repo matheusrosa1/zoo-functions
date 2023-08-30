@@ -13,10 +13,6 @@ const getEmployeeById = (id) => { // Esta retornando o objeto inteiro referente 
 };
 console.log(getEmployeeById('c5b83cb3-a451-49e2-ac45-ff3f54fbe7e1'));
 
-const getSpecie = () => {
-  const filteringEmployeesByID = 
-}
-
 const getEmployeesCoverage = (name, id) => { // DEVE RETORNAR UM OBJETO
   // seu código aqui
 };
