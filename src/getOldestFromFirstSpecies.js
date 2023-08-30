@@ -38,11 +38,11 @@ const getOldestFromFirstSpecies = (id) => {
     }
     return resident;
   });
-  const arrayEmpty = [];
+  const arrayWithInfosOfOldest = [];
   Object.keys(oldestAnimal).forEach((infos) => {
-    arrayEmpty.push(oldestAnimal[infos]);
+    arrayWithInfosOfOldest.push(oldestAnimal[infos]);
   });
-  return arrayEmpty;
+  return arrayWithInfosOfOldest;
 };
 console.log(getOldestFromFirstSpecies('56d43ba3-a5a7-40f6-8dd7-cbb05082383f'));
 module.exports = getOldestFromFirstSpecies;
