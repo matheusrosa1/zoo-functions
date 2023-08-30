@@ -27,18 +27,22 @@ const getSPecieById = (id) => {
   searchTheSPecieById.forEach((specie) => {
     arrayWithResidents.push(...specie.residents);
   });
-  /* .map((specie) => specie.residents); */
   return arrayWithResidents;
 };
 
-const getOldestFromFirstSpecies = (id) => { // RETORNAR UM ARRAY COM AS INFORMAÇÕES DO ANIMAL MAIS VELHO DA ESPÉCIE
+const getOldestFromFirstSpecies = (id) => {
   const arrayWithResidents = getSPecieById(id);
-  return arrayWithResidents.reduce((acc, resident) => {
+  const oldestAnimal = arrayWithResidents.reduce((acc, resident) => {
     if (acc.age > resident.age) {
       return acc;
     }
     return resident;
-  }, []);
+  });
+  const arrayEmpty = [];
+  Object.keys(oldestAnimal).forEach((infos) => {
+    arrayEmpty.push(oldestAnimal[infos]);
+  });
+  return arrayEmpty;
 };
-console.log(getOldestFromFirstSpecies('c1f50212-35a6-4ecd-8223-f835538526c2'));
+console.log(getOldestFromFirstSpecies('56d43ba3-a5a7-40f6-8dd7-cbb05082383f'));
 module.exports = getOldestFromFirstSpecies;
