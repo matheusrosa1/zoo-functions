@@ -11,7 +11,16 @@ const getEmployeeById = (id) => { // Esta retornando o objeto inteiro referente 
   const filteringEmployeesByID = data.employees.filter((employee) => employee.id === id);
   return filteringEmployeesByID;
 };
-console.log(getEmployeeById('c5b83cb3-a451-49e2-ac45-ff3f54fbe7e1'));
+/* console.log(getEmployeeById('c5b83cb3-a451-49e2-ac45-ff3f54fbe7e1'));
+ */
+const getFirstAndLastName = (id) => {
+  const filteringEmployeesByID = getEmployeeById(id);
+  const nameOfEmployee = filteringEmployeesByID.map((employee) => {
+    return `${employee.firstName} ${employee.lastName}`;
+  });
+  return nameOfEmployee;
+};
+console.log(getFirstAndLastName('c5b83cb3-a451-49e2-ac45-ff3f54fbe7e1'));
 
 const getEmployeesCoverage = (name, id) => { // DEVE RETORNAR UM OBJETO
   // seu código aqui
