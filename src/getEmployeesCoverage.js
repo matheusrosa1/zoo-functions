@@ -15,10 +15,12 @@ const getEmployeeById = (id) => { // Esta retornando o objeto inteiro referente 
  */
 const getFirstAndLastName = (id) => {
   const filteringEmployeesByID = getEmployeeById(id);
-  const nameOfEmployee = filteringEmployeesByID.map((employee) => {
-    return `${employee.firstName} ${employee.lastName}`;
+  const arrayOfNameEmployee = filteringEmployeesByID.map((employee) => {
+    const nameOfEmployee = `${employee.firstName} ${employee.lastName}`;
+    return nameOfEmployee;
   });
-  return nameOfEmployee;
+  const stringOfNameEmployee = arrayOfNameEmployee.reduce((acc, name) => acc + name, '');
+  return stringOfNameEmployee;
 };
 console.log(getFirstAndLastName('c5b83cb3-a451-49e2-ac45-ff3f54fbe7e1'));
 
