@@ -22,7 +22,15 @@ const getFirstAndLastName = (id) => {
   const stringOfNameEmployee = arrayOfNameEmployee.reduce((acc, name) => acc + name, '');
   return stringOfNameEmployee;
 };
-console.log(getFirstAndLastName('c5b83cb3-a451-49e2-ac45-ff3f54fbe7e1'));
+/* console.log(getFirstAndLastName('c5b83cb3-a451-49e2-ac45-ff3f54fbe7e1')); */
+
+const getSpecie = (id) => {
+  const filteringEmployeesByID = getEmployeeById(id);
+  const responsibles = filteringEmployeesByID.map((employee) => employee.responsibleFor);
+  const arrayOfIdsResponsibles = responsibles[0];
+  return arrayOfIdsResponsibles;
+};
+console.log(getSpecie('c5b83cb3-a451-49e2-ac45-ff3f54fbe7e1'));
 
 const getEmployeesCoverage = (name, id) => { // DEVE RETORNAR UM OBJETO
   // seu código aqui
