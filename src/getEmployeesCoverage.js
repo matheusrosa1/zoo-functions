@@ -56,18 +56,24 @@ const getLocation = (person) => {
 };
 
 const getEmployeesCoverage = (person) => { // DEVE RETORNAR UM OBJETO
+  if (!person) {
+    return data.employees.map((employee) => ({
+      id: employee.id,
+      fullName: `${employee.firstName} ${employee.lastName}`,
+      species: getSpecies(employee),
+      location: getLocation(employee),
+    }));
+  }
   const matchingEmployees = getEmployee(person);
-  const stringOfNameEmployee = getFirstAndLastName(person);
-  const arrayWithNames = getSpecies(person);
-  const arrayWithLocation = getLocation(person);
+  if (matchingEmployees.length === 0) throw new Error('Informações inválidas');
   const object = {
     id: matchingEmployees[0].id,
-    fullName: stringOfNameEmployee,
-    species: arrayWithNames,
-    location: arrayWithLocation,
+    fullName: getFirstAndLastName(person),
+    species: getSpecies(person),
+    location: getLocation(person),
   };
   return object;
 };
 
-console.log(getEmployeesCoverage('c5b83cb3-a451-49e2-ac45-ff3f54fbe7e1'));
+console.log(getEmployeesCoverage());
 module.exports = getEmployeesCoverage;
