@@ -7,15 +7,18 @@ species: [ "otters", "frogs" ], // espécies as quais a pessoa é responsável
 locations: [ "SE", "SW" ], // Um array contendo todas as localizações das espécies
 } */
 
-const getEmployeeById = (id) => { // Esta retornando o objeto inteiro referente as informações do colaborador
-  const filteringEmployeesByID = data.employees.filter((employee) => employee.id === id);
-  return filteringEmployeesByID;
+const getEmployee = (person) => {
+  const matchingEmployees = data.employees.filter((employee) =>
+    employee.id === person
+    || employee.firstName === person
+    || employee.lastName === person);
+  return matchingEmployees;
 };
-/* console.log(getEmployeeById('c5b83cb3-a451-49e2-ac45-ff3f54fbe7e1'));
- */
-const getFirstAndLastNameById = (id) => {
-  const filteringEmployeesByID = getEmployeeById(id);
-  const arrayOfNameEmployee = filteringEmployeesByID.map((employee) => {
+console.log(getEmployee('c5b83cb3-a451-49e2-ac45-ff3f54fbe7e1'));
+
+const getFirstAndLastName = (person) => {
+  const matchingEmployees = getEmployee(person);
+  const arrayOfNameEmployee = matchingEmployees.map((employee) => {
     const nameOfEmployee = `${employee.firstName} ${employee.lastName}`;
     return nameOfEmployee;
   });
@@ -24,9 +27,9 @@ const getFirstAndLastNameById = (id) => {
 };
 /* console.log(getFirstAndLastName('c5b83cb3-a451-49e2-ac45-ff3f54fbe7e1')); */
 
-const getSpeciesById = (id) => {
-  const filteringEmployeesByID = getEmployeeById(id);
-  const responsibles = filteringEmployeesByID.map((employee) => employee.responsibleFor);
+const getSpecies = (person) => {
+  const matchingEmployees = getEmployee(person);
+  const responsibles = matchingEmployees.map((employee) => employee.responsibleFor);
   const arrayOfIdsResponsibles = responsibles[0];
   const arrayWithNames = [];
   arrayOfIdsResponsibles.forEach((ids) => {
@@ -38,17 +41,9 @@ const getSpeciesById = (id) => {
   return arrayWithNames;
 };
 
-/* console.log(getSpeciesById('c5b83cb3-a451-49e2-ac45-ff3f54fbe7e1'));
- */
-/* const getEmployeeByName = (name) => {
-  if (data.employees.firstName.includes(name) || data.employees.lastName.includes(name)) {
-
-  }
-} */
-
-const getLocationById = (id) => {
-  const filteringEmployeesByID = getEmployeeById(id);
-  const responsibles = filteringEmployeesByID.map((employee) => employee.responsibleFor);
+const getLocation = (person) => {
+  const matchingEmployees = getEmployee(person);
+  const responsibles = matchingEmployees.map((employee) => employee.responsibleFor);
   const arrayOfIdsResponsibles = responsibles[0];
   const arrayWithLocation = [];
   arrayOfIdsResponsibles.forEach((ids) => {
@@ -59,19 +54,6 @@ const getLocationById = (id) => {
   });
   return arrayWithLocation;
 };
-/* console.log(getLocationById('c5b83cb3-a451-49e2-ac45-ff3f54fbe7e1'));
- */
-const getEmployeeByName = (name) => {
-  const datas = data.employees;
-  const flt = datas.filter((employee) => employee.firstName === name || employee.lastName === name);
-  return flt;
-};
-
-console.log(getEmployeeByName('Bethea'));
-
-const getFirstAndLastNameByName = (name) => {
-  
-}
 
 const getEmployeesCoverage = (employee) => { // DEVE RETORNAR UM OBJETO
   const { name, id } = employee;
