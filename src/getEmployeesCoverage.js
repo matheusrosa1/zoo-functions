@@ -15,8 +15,7 @@ const getEmployee = (person) => {
     || employee.lastName === name);
   return matchingEmployees;
 };
-/* console.log(getEmployee('c5b83cb3-a451-49e2-ac45-ff3f54fbe7e1'));
- */
+
 const getFirstAndLastName = (person) => {
   const matchingEmployees = getEmployee(person);
   const arrayOfNameEmployee = matchingEmployees.map((employee) => {
@@ -26,7 +25,6 @@ const getFirstAndLastName = (person) => {
   const stringOfNameEmployee = arrayOfNameEmployee.reduce((acc, name) => acc + name, '');
   return stringOfNameEmployee;
 };
-/* console.log(getFirstAndLastName('c5b83cb3-a451-49e2-ac45-ff3f54fbe7e1')); */
 
 const getSpecies = (person) => {
   const matchingEmployees = getEmployee(person);
@@ -56,13 +54,7 @@ const getLocation = (person) => {
   return arrayWithLocation;
 };
 
-/* const getSpeciesOfAllObjects = (employee) => {
-  const findSpecie = employee.find(specie)
-};
-
-console.log(getSpeciesOfAllObjects(data.employees[1])); */
-
-const getEmployeesCoverage = (person) => { // DEVE RETORNAR UM OBJETO
+const getEmployeesCoverage = (person) => {
   if (!person) {
     return data.employees.map((employee) => ({
       id: employee.id,
