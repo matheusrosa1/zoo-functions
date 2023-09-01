@@ -40,10 +40,19 @@ const getNameBySex = (region, nameOfSpecie, sex) => {
     .map((resident) => resident.name);
   return filteryBySex;
 };
-console.log(getNameBySex('NE', 'lions', 'male'));
-
+/* console.log(getNameBySex('NE', 'lions', 'male'));
+ */
 const getAnimalMap = (options) => {
-  // seu código aqui
+  const { includeNames, sorted, sex } = options;
+  if (!options) {
+    const regionsWithSpecies = {
+      NE: getArrayOfSpeciesByRegion('NE'),
+      NW: getArrayOfSpeciesByRegion('NW'),
+      SE: getArrayOfSpeciesByRegion('SE'),
+      SW: getArrayOfSpeciesByRegion('SW'),
+    };
+    return regionsWithSpecies;
+  }
 };
-
+console.log(getAnimalMap());
 module.exports = getAnimalMap;
