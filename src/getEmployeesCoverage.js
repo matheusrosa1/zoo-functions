@@ -8,10 +8,11 @@ locations: [ "SE", "SW" ], // Um array contendo todas as localizações das esp�
 } */
 
 const getEmployee = (person) => {
+  const { name, id } = person;
   const matchingEmployees = data.employees.filter((employee) =>
-    employee.id === person
-    || employee.firstName === person
-    || employee.lastName === person);
+    employee.id === id
+    || employee.firstName === name
+    || employee.lastName === name);
   return matchingEmployees;
 };
 /* console.log(getEmployee('c5b83cb3-a451-49e2-ac45-ff3f54fbe7e1'));
@@ -55,13 +56,19 @@ const getLocation = (person) => {
   return arrayWithLocation;
 };
 
+/* const getSpeciesOfAllObjects = (employee) => {
+  const findSpecie = employee.find(specie)
+};
+
+console.log(getSpeciesOfAllObjects(data.employees[1])); */
+
 const getEmployeesCoverage = (person) => { // DEVE RETORNAR UM OBJETO
   if (!person) {
     return data.employees.map((employee) => ({
       id: employee.id,
       fullName: `${employee.firstName} ${employee.lastName}`,
       species: getSpecies(employee),
-      location: getLocation(employee),
+      locations: getLocation(employee),
     }));
   }
   const matchingEmployees = getEmployee(person);
@@ -70,10 +77,10 @@ const getEmployeesCoverage = (person) => { // DEVE RETORNAR UM OBJETO
     id: matchingEmployees[0].id,
     fullName: getFirstAndLastName(person),
     species: getSpecies(person),
-    location: getLocation(person),
+    locations: getLocation(person),
   };
   return object;
 };
 
-console.log(getEmployeesCoverage());
-module.exports = getEmployeesCoverage;
+/* console.log(getEmployeesCoverage({ name: 'Sharonda' }));
+ */module.exports = getEmployeesCoverage;
