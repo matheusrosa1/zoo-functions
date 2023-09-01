@@ -13,9 +13,11 @@ const getSpecieByRegion = (region) => { // FILTRO DA ESPÉCIES POR REGIÃO POR P
 };
 /* console.log(getArrayOfSpeciesByRegion('NW')); */
 
-const getNameOfAnimalsByRegion = (region) => {
+const getNameOfAnimalsByRegion = (region, nameOfSpecie) => {
   const filteringSpecieByRegion = getSpecieByRegion(region);
-  const residentsAnimals = filteringSpecieByRegion.map((specie) => specie.residents);
+  const filteringBySpecie = filteringSpecieByRegion.filter((specie) =>
+    specie.name === nameOfSpecie);
+  const residentsAnimals = filteringBySpecie.map((specie) => specie.residents);
   const concatenedArray = residentsAnimals.reduce((acc, currentArray) => {
     const combinedArray = acc.concat(currentArray);
     return combinedArray;
@@ -23,7 +25,7 @@ const getNameOfAnimalsByRegion = (region) => {
   const ArrayWithNameOfAnimals = concatenedArray.map((resident) => resident.name);
   return ArrayWithNameOfAnimals;
 };
-console.log(getNameOfAnimalsByRegion('NW'));
+console.log(getNameOfAnimalsByRegion('NE', 'lions'));
 
 const getAnimalMap = (options) => {
   // seu código aqui
