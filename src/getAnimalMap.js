@@ -25,9 +25,22 @@ const getAnimalsName = (region, nameOfSpecie) => {
   const ArrayWithNameOfAnimals = concatenedArray.map((resident) => resident.name);
   return ArrayWithNameOfAnimals;
 };
-console.log(getAnimalsNameByRegionAndSpecie('NE', 'lions'));
-
-const getName
+/* console.log(getAnimalsName('NE', 'lions'));
+ */
+const getNameBySex = (region, nameOfSpecie, sex) => {
+  const filteringSpecieByRegion = getSpecieByRegion(region);
+  const filteringBySpecie = filteringSpecieByRegion.filter((specie) =>
+    specie.name === nameOfSpecie);
+  const residentsAnimals = filteringBySpecie.map((specie) => specie.residents);
+  const concatenedArray = residentsAnimals.reduce((acc, currentArray) => {
+    const combinedArray = acc.concat(currentArray);
+    return combinedArray;
+  }, []);
+  const filteryBySex = concatenedArray.filter((resident) => resident.sex === sex)
+    .map((resident) => resident.name);
+  return filteryBySex;
+};
+console.log(getNameBySex('NE', 'lions', 'male'));
 
 const getAnimalMap = (options) => {
   // seu código aqui
