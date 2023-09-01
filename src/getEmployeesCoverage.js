@@ -75,4 +75,5 @@ const getEmployeesCoverage = (person) => {
 };
 
 /* console.log(getEmployeesCoverage({ name: 'Sharonda' }));
- */module.exports = getEmployeesCoverage;
+ */
+module.exports = getEmployeesCoverage;
