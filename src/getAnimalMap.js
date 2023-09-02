@@ -43,7 +43,8 @@ const getNameBySex = (region, nameOfSpecie, sex) => {
 /* console.log(getNameBySex('NE', 'lions', 'male'));
  */
 const getAnimalMap = (options) => {
-  const { includeNames, sorted, sex } = options;
+  const { includeNames = false, sorted = false, sex } = options || {};
+
   if (!options) {
     const regionsWithSpecies = {
       NE: getArrayOfSpeciesByRegion('NE'),
@@ -53,6 +54,30 @@ const getAnimalMap = (options) => {
     };
     return regionsWithSpecies;
   }
+
+  const result = {};
+
+  ['NE', 'NW', 'SE', 'SW'].forEach((region) => {
+    let animals = getSpecieByRegion(region);
+
+    if (sex) {
+      animals = animals.filter((animal) => {
+        const residents = animal.residents.filter((resident) => resident.sex === sex);
+        return residents.length > 0;
+      });
+    }
+
+    if (includeNames) {
+      result[region] = animals.map((animal) => {
+        const names = animal.residents.map((resident) => resident.name);
+        return { [animal.name]: sorted ? names.sort() : names };
+      });
+    } else {
+      result[region] = animals.map((animal) => animal.name);
+    }
+  });
+
+  return result;
 };
 console.log(getAnimalMap());
 module.exports = getAnimalMap;
